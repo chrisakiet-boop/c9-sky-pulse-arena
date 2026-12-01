@@ -1,0 +1,290 @@
+/* === V5 RIOT GAMES AAA EDITORIAL UX/UI SYSTEM (Inspired by riotgames.com) ===
+ * Philosophy: Matte Obsidian (#0A0A0D), Hairline Precision (1px rgba(255,255,255,0.08)),
+ * Monumental Riot Typography, Surgical Accent Restraint (Riot Red #D13639 + C9 Cyan #00AEEF),
+ * Generous Breathing Room, Full-Bleed Cinematic Hero, Pill CTAs with Hover Glide.
+ */
+
+:root {
+  --riot-bg: #0a0a0d;
+  --riot-surface: #121216;
+  --riot-surface-2: #18181e;
+  --riot-line: rgba(255, 255, 255, 0.09);
+  --riot-line-strong: rgba(255, 255, 255, 0.18);
+  --riot-text: #f9f9fb;
+  --riot-muted: #9ca3af;
+  --riot-red: #d13639;
+  --riot-cyan: #00aeef;
+  --riot-gold: #c89b3c;
+  --riot-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 1. MATTE OBSIDIAN EDITORIAL CANVAS (Subtle Game-Theme Tint, Zero Noisy Clutter) */
+body {
+  background-color: var(--riot-bg) !important;
+  color: var(--riot-text) !important;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+body.theme-g1, body.theme-a1 {
+  background: radial-gradient(1100px 520px at 50% -12%, rgba(0, 174, 239, 0.14), transparent 65%), #0a0a0d !important;
+}
+body.theme-g2, body.theme-a2 {
+  background: radial-gradient(1100px 520px at 50% -12%, rgba(209, 54, 57, 0.2), transparent 65%), #0d090a !important;
+}
+body.theme-g3, body.theme-a3 {
+  background: radial-gradient(1100px 520px at 50% -12%, rgba(147, 51, 234, 0.19), transparent 65%), #0b090f !important;
+}
+body.theme-g4, body.theme-a4 {
+  background: radial-gradient(1100px 520px at 50% -12%, rgba(16, 185, 129, 0.17), transparent 65%), #080d0b !important;
+}
+body.theme-g5, body.theme-a5 {
+  background: radial-gradient(1100px 520px at 50% -12%, rgba(200, 155, 60, 0.2), transparent 65%), #0d0b08 !important;
+}
+
+/* 2. ULTRA-CLEAN RIOT TICKER & STICKY NAVIGATION BAR */
+.ticker-bar {
+  background: #070709 !important;
+  border-bottom: 1px solid var(--riot-line) !important;
+  padding: 7px 24px !important;
+  font-size: 11px !important;
+  letter-spacing: 0.06em !important;
+  color: var(--riot-muted) !important;
+}
+.shell, .app-wrap {
+  max-width: 1520px !important;
+  margin: 0 auto !important;
+  padding: 16px 24px 36px !important;
+  gap: 18px !important;
+}
+.top-bar {
+  background: rgba(17, 17, 21, 0.88) !important;
+  border: 1px solid var(--riot-line) !important;
+  border-radius: 14px !important;
+  padding: 12px 18px !important;
+  backdrop-filter: blur(20px) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45) !important;
+}
+.brand-title, .brand-name {
+  font-size: 17px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.08em !important;
+  color: #ffffff !important;
+}
+.brand-sub {
+  font-size: 11px !important;
+  color: var(--riot-muted) !important;
+  letter-spacing: 0.02em;
+}
+.badge-pro, .brand-sub-tag {
+  background: rgba(209, 54, 57, 0.16) !important;
+  color: #ff6b6e !important;
+  border: 1px solid rgba(209, 54, 57, 0.4) !important;
+  border-radius: 6px !important;
+  font-size: 10px !important;
+  padding: 2px 7px !important;
+  letter-spacing: 0.08em !important;
+}
+
+/* Riot Pill Buttons */
+.btn-outline, .icon-btn, .lang-select, .notif-btn {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid var(--riot-line) !important;
+  border-radius: 999px !important;
+  color: #e4e4e7 !important;
+  padding: 7px 14px !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  transition: all 0.22s var(--riot-ease) !important;
+}
+.btn-outline:hover, .icon-btn:hover, .lang-select:hover, .notif-btn:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+.auth-btn {
+  border-radius: 999px !important;
+  padding: 7px 16px !important;
+  background: var(--riot-red) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.04em !important;
+  box-shadow: 0 4px 16px rgba(209, 54, 57, 0.35) !important;
+}
+.auth-btn:hover {
+  background: #e54346 !important;
+  box-shadow: 0 6px 22px rgba(209, 54, 57, 0.52) !important;
+}
+
+/* 3. FULL-BLEED CINEMATIC RIOT HERO STAGE */
+.hero-banner {
+  min-height: 268px !important;
+  padding: 32px 38px !important;
+  border-radius: 20px !important;
+  border: 1px solid var(--riot-line-strong) !important;
+  background: #0d0d11 !important;
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.65) !important;
+  align-items: center !important;
+}
+.hero-bg {
+  opacity: 0.56 !important;
+  filter: contrast(1.06) saturate(1.12);
+  transform: scale(1.02);
+  transition: transform 0.9s var(--riot-ease), background-image 0.8s ease !important;
+}
+.hero-banner:hover .hero-bg {
+  transform: scale(1.055);
+}
+.hero-scrim {
+  background:
+    linear-gradient(90deg, rgba(10, 10, 13, 0.96) 0%, rgba(10, 10, 13, 0.82) 48%, rgba(10, 10, 13, 0.28) 100%),
+    linear-gradient(180deg, rgba(10, 10, 13, 0.1) 0%, rgba(10, 10, 13, 0.72) 100%) !important;
+}
+.hero-eyebrow {
+  background: rgba(255, 255, 255, 0.07) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  color: #f4f4f5 !important;
+  padding: 5px 12px !important;
+  font-size: 10.5px !important;
+  letter-spacing: 0.12em !important;
+  backdrop-filter: blur(8px);
+}
+.hero-title {
+  font-size: 36px !important;
+  line-height: 1.08 !important;
+  letter-spacing: 0.04em !important;
+  margin: 4px 0 2px !important;
+  color: #ffffff !important;
+  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.6) !important;
+}
+.hero-title span {
+  background: linear-gradient(90deg, #ffffff 0%, #7ee3ff 55%, #f5b942 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+.hero-desc {
+  font-size: 13.5px !important;
+  color: #d4d4d8 !important;
+  max-width: 560px !important;
+  line-height: 1.6 !important;
+}
+.hero-cta-row {
+  margin-top: 8px !important;
+  gap: 10px !important;
+}
+.hero-btn-primary {
+  padding: 12px 24px !important;
+  border-radius: 999px !important;
+  font-size: 12.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.05em !important;
+  text-transform: uppercase !important;
+  background: linear-gradient(135deg, #00aeef, #0284c7) !important;
+  box-shadow: 0 10px 28px rgba(0, 174, 239, 0.38) !important;
+}
+.hero-btn-ghost {
+  padding: 11px 18px !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: #ffffff !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  transition: all 0.22s var(--riot-ease) !important;
+}
+.hero-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border-color: #ffffff !important;
+  transform: translateY(-1px);
+}
+.hero-match-card {
+  background: rgba(14, 14, 18, 0.78) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 16px !important;
+  padding: 18px 20px !important;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55) !important;
+}
+
+/* 4. REFINED MATTE SURFACES FOR WORKSPACE, CARDS & TABS */
+.broadcast-bar, .team-col, .center-col, .stage-card, .panel-card {
+  background: rgba(18, 18, 22, 0.92) !important;
+  border: 1px solid var(--riot-line) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45) !important;
+}
+.team-col, .center-col {
+  padding: 16px !important;
+}
+.mode-switch {
+  background: #0d0d11 !important;
+  border: 1px solid var(--riot-line) !important;
+  border-radius: 12px !important;
+  padding: 5px !important;
+}
+.mode-btn, .am-tab {
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: 9px !important;
+  color: #a1a1aa !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.03em !important;
+}
+.mode-btn:hover, .am-tab:hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+.mode-btn.active, .am-tab.active {
+  background: #ffffff !important;
+  color: #0a0a0d !important;
+  border-color: #ffffff !important;
+  box-shadow: 0 6px 20px rgba(255, 255, 255, 0.18) !important;
+}
+.mode-btn[data-view="coach"], .am-tab.train-tab {
+  color: #fde68a !important;
+  border-color: rgba(200, 155, 60, 0.35) !important;
+  background: rgba(200, 155, 60, 0.08) !important;
+}
+.mode-btn[data-view="coach"].active, .am-tab.train-tab.active {
+  background: linear-gradient(135deg, #d13639, #c89b3c) !important;
+  color: #ffffff !important;
+  border-color: #f5b942 !important;
+  box-shadow: 0 8px 24px rgba(209, 54, 57, 0.38) !important;
+}
+
+/* 5. CHAMPION & MODULE CARDS: RIOT EDITORIAL IMAGE ZOOM + CLEAN TYPOGRAPHY */
+.champ-card {
+  background: #141419 !important;
+  border: 1px solid var(--riot-line) !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+}
+.champ-card img {
+  transition: transform 0.35s var(--riot-ease) !important;
+}
+.champ-card:hover img {
+  transform: scale(1.07);
+}
+.champ-card:hover {
+  border-color: rgba(255, 255, 255, 0.34) !important;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.6) !important;
+}
+.mod-card {
+  background: #141419 !important;
+  border: 1px solid var(--riot-line) !important;
+  border-radius: 14px !important;
+  padding: 15px !important;
+}
+.mod-card.active {
+  background: linear-gradient(160deg, rgba(209, 54, 57, 0.16), rgba(20, 20, 25, 0.96)) !important;
+  border-color: rgba(209, 54, 57, 0.65) !important;
+  box-shadow: 0 12px 28px rgba(209, 54, 57, 0.18) !important;
+}
+.pro-footer {
+  background: #0d0d11 !important;
+  border: 1px solid var(--riot-line) !important;
+  border-radius: 14px !important;
+  padding: 16px 22px !important;
+  margin-top: 18px !important;
+}

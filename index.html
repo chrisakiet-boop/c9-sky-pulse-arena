@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="Sky Pulse: Cloud9 Arena — High-speed 45-second mobile & booth reflex arcade game built for Cloud9 live events. Cloud9 x JetBrains Sky's The Limit Hackathon 2026." />
+  <title>SKY PULSE · Cloud9 Event Arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Cinzel:wght@700;800;900&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=43" />
+  <link rel="stylesheet" href="platform.css?v=44" />
+  <link rel="stylesheet" href="riot-ux.css?v=51" />
+</head>
+<body>
+  <!-- TOP LIVE ESPORTS TICKER -->
+  <div class="ticker-bar">
+    <div class="ticker-left">
+      <span class="ticker-live"><span class="ticker-dot"></span><span data-i18n="tickerLive">LIVE · CLOUD9 × JETBRAINS HACKATHON 2026</span></span>
+      <span class="ticker-sep">|</span>
+      <span data-i18n="tickerPatch">EVENT BOOTH ARENA · 45s REFLEX GAUNTLET</span>
+    </div>
+    <div class="ticker-right">
+      <div class="arena-theme-pills" title="Switch Arena Elemental Theme">
+        <button class="at-pill active" data-atheme="1" type="button">A1</button>
+        <button class="at-pill" data-atheme="2" type="button">A2</button>
+        <button class="at-pill" data-atheme="3" type="button">A3</button>
+        <button class="at-pill" data-atheme="4" type="button">A4</button>
+        <button class="at-pill" data-atheme="5" type="button">A5</button>
+      </div>
+      <span class="ticker-ping">● 60 FPS EDGE</span>
+      <a class="app-switch-link" href="https://chrisakiet-boop.github.io/c9-stratos-fearless-draft/" target="_blank" rel="noopener" data-i18n="switchApp">⚔ Switch to StratOS Draft</a>
+    </div>
+  </div>
+
+  <div class="app-wrap">
+    <!-- TOP FLOATING ESPORTS HUD -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-badge cyber-logo" aria-label="Sky Pulse Esports Crest">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="spBlade" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#7EE3FF"/>
+                <stop offset="50%" stop-color="#00C8FF"/>
+                <stop offset="100%" stop-color="#F5B942"/>
+              </linearGradient>
+            </defs>
+            <path d="M32 3L56 13V34L32 61L8 34V13L32 3Z" fill="rgba(5,16,36,0.92)" stroke="url(#spBlade)" stroke-width="2.6"/>
+            <path d="M12 18L28 28L20 34L14 26L12 18Z" fill="#00C8FF"/>
+            <path d="M52 18L36 28L44 34L50 26L52 18Z" fill="#00C8FF"/>
+            <path d="M32 10L37 28L32 51L27 28L32 10Z" fill="url(#spBlade)"/>
+            <polygon points="32,22 39,29 32,36 25,29" fill="#FFFFFF" stroke="#050A14" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">SKY PULSE <span class="brand-sub-tag">ARENA</span></div>
+          <div class="brand-sub" data-i18n="brandSub">Cloud9 Live Event Mini-Game · 45s Reflex Challenge</div>
+        </div>
+      </div>
+
+      <div class="hud-pills">
+        <div class="pill">
+          <span class="pill-k">SCORE</span>
+          <span class="pill-v blue" id="hud-score">0</span>
+        </div>
+        <div class="pill">
+          <span class="pill-k">COMBO</span>
+          <span class="pill-v gold" id="hud-combo">x1</span>
+        </div>
+        <div class="pill">
+          <span class="pill-k">TIME</span>
+          <span class="pill-v" id="hud-time">45.0s</span>
+        </div>
+        <div class="pill">
+          <span class="pill-k">PHASE</span>
+          <span class="pill-v phase" id="hud-phase">READY</span>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button id="btn-sound" class="icon-btn" type="button" title="Toggle Arcade Audio" data-i18n="soundBtn">🔊 Sound ON</button>
+        <button id="btn-qr" class="icon-btn" type="button" title="Show Booth QR Kiosk" data-i18n="qrBtn">📱 Booth QR</button>
+
+        <div class="pro-utils">
+          <select id="lang-select" class="lang-select" aria-label="Language">
+            <option value="en">🌐 EN</option>
+            <option value="vi">🇻🇳 VI</option>
+            <option value="kr">🇰🇷 KR</option>
+            <option value="jp">🇯🇵 JP</option>
+            <option value="cn">🇨🇳 CN</option>
+          </select>
+
+          <button id="btn-notif" class="notif-btn" type="button" title="Arena Events">
+            🔔<span id="notif-badge" class="notif-badge">2</span>
+          </button>
+
+          <button id="btn-auth-open" class="auth-btn" type="button">👤 <span data-i18n="signInBtn">Sign In</span></button>
+
+          <div id="notif-popover" class="notif-popover" hidden>
+            <div class="notif-head">
+              <span data-i18n="notifTitle">Arena Events &amp; Booth Feed</span>
+              <button id="btn-notif-clear" class="notif-clear" type="button" data-i18n="notifClear">Mark all read</button>
+            </div>
+            <div class="notif-list">
+              <div class="notif-item">
+                <strong>Cyber-Valkyrie Auto-Blaster Live</strong>
+                <span>Mecha wing-cannons now lock onto Crimson Drones for +120 KO bonuses.</span>
+                <em>5m ago · ARENA</em>
+              </div>
+              <div class="notif-item">
+                <strong>Booth Speed Multiplier Unlocked</strong>
+                <span>Switch combat tempo live between 1×, 1.5×, and 2× Hyper Mode.</span>
+                <em>20m ago · UPDATE</em>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- CINEMATIC AAA HERO BANNER -->
+    <section id="hero-banner" class="hero-banner" style="margin-bottom: 14px;">
+      <div class="hero-bg" style="background-image: url('hero-banner.jpg'); opacity: 0.56;"></div>
+      <div class="hero-scrim"></div>
+      <button id="hero-close" class="hero-close" type="button" data-i18n="hideBanner">Hide Banner</button>
+
+      <div class="hero-content">
+        <div class="hero-eyebrow" data-i18n="heroEyebrow">OFFICIAL CLOUD9 LIVE EVENT MINI-GAME · 2026</div>
+        <h1 class="hero-title" data-i18n="heroTitle">SKY PULSE · <span>CYBER-VALKYRIE</span> ARENA</h1>
+        <p class="hero-desc" data-i18n="heroDesc">Pilot the Cloud9 Cyber-Valkyrie Mecha with auto-firing twin plasma blasters. Chain Sky Orbs, activate Slow-Mo Overcharge, toggle 1×/1.5×/2× combat speed, and top the global booth leaderboard.</p>
+        <div class="hero-cta-row">
+          <button id="hero-cta-play" class="hero-btn-primary" type="button" data-i18n="heroCtaPlay">▶ Jump Into 45s Match</button>
+          <button id="hero-cta-sim" class="hero-btn-ghost" type="button" style="border-color:#f5b942;color:#f5b942;">🏆 Live 4v4 Simulated Arena</button>
+          <button id="hero-cta-qr" class="hero-btn-ghost" type="button" data-i18n="heroCtaQr">📱 Open Booth QR</button>
+          <button id="hero-cta-profile" class="hero-btn-ghost" type="button" data-i18n="heroCtaProfile">👤 Player Profile</button>
+        </div>
+      </div>
+
+      <div class="hero-match-card">
+        <div class="hm-top">
+          <span>BOOTH TOURNAMENT · SEASON 1</span>
+          <span>● ACTIVE</span>
+        </div>
+        <div class="hm-vs-row">
+          <div class="hm-team">
+            <div class="hm-logo c9">C9</div>
+            <strong>VALKYRIE</strong>
+            <span>AUTO-BLASTER</span>
+          </div>
+          <div class="hm-vs">45s</div>
+          <div class="hm-team">
+            <div class="hm-logo opp">DR</div>
+            <strong>SURGE</strong>
+            <span>HOSTILE WAVE</span>
+          </div>
+        </div>
+        <div class="hm-metrics">
+          <div><span>TOP SCORE</span><strong>8,450</strong></div>
+          <div><span>MAX COMBO</span><strong>x8</strong></div>
+          <div><span>SPEED</span><strong>1×–2×</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN ARENA LAYOUT -->
+    <main class="arena-grid">
+      <!-- GAME CANVAS STAGE -->
+      <section class="stage-card" aria-label="Sky Pulse Interactive Game Arena">
+        <!-- ARENA MODE SWITCHER (4v4 SIM vs PLAY 45s vs PILOT TRAINING ACADEMY) -->
+        <div class="arena-mode-bar">
+          <div class="arena-mode-tabs">
+            <button id="tab-mode-sim" class="am-tab active" type="button">🏆 Live 4v4 Simulated Arena</button>
+            <button id="tab-mode-play" class="am-tab" type="button">🎮 Play 45s Reflex Mode</button>
+            <button id="tab-mode-train" class="am-tab train-tab" type="button">🎓 Pilot Training <span class="tab-new-dot">TRAIN</span></button>
+          </div>
+          <span class="live-pill">● 60 FPS REAL-TIME ENGINE</span>
+        </div>
+
+        <!-- PILOT TRAINING ACADEMY WRAPPER -->
+        <div id="train-stage-wrap" class="sim-stage-wrap" style="padding:14px;gap:12px;" hidden>
+          <div class="academy-xp-bar">
+            <div class="xp-left">
+              <strong>🎓 Sky Pulse Pilot Academy · Interactive Combat Training</strong>
+              <span>Click any training module below to open step-by-step drills, combo timing guides, and live quizzes.</span>
+            </div>
+            <div class="xp-meter-wrap">
+              <div class="xp-meter-top">
+                <span id="sp-xp-rank">RANK: ROOKIE PILOT</span>
+                <span id="sp-xp-val">40 / 300 XP</span>
+              </div>
+              <div class="xp-track"><div id="sp-xp-fill" class="xp-fill" style="width:14%"></div></div>
+            </div>
+          </div>
+          <div id="sp-academy-modules" class="module-cards-grid">
+            <button class="mod-card active" data-spmod="controls" type="button">
+              <span class="mc-ico">🕹️</span>
+              <strong>1. Flight &amp; Dash</strong>
+              <span>Micro-dodging, Dash I-frames &amp; Cursor Lead</span>
+              <em>3 Drills + Quiz →</em>
+            </button>
+            <button class="mod-card" data-spmod="combo" type="button">
+              <span class="mc-ico">⚡</span>
+              <strong>2. x8 Combo Lab</strong>
+              <span>Overcharge Slow-Mo &amp; Gold Clutch Stars</span>
+              <em>Score Blueprint →</em>
+            </button>
+            <button class="mod-card" data-spmod="squad" type="button">
+              <span class="mc-ico">🤖</span>
+              <strong>3. 4v4 Squad Roles</strong>
+              <span>Vanguard, Striker, Sniper &amp; Support Synergy</span>
+              <em>Interactive Checklist →</em>
+            </button>
+            <button class="mod-card" data-spmod="speed" type="button">
+              <span class="mc-ico">🚀</span>
+              <strong>4. 2× Hyper Mode</strong>
+              <span>Mastering High-Speed Booth Finals</span>
+              <em>Launch Practice →</em>
+            </button>
+          </div>
+          <div id="sp-mod-detail" class="mod-detail-stage"></div>
+        </div>
+
+        <!-- LIVE SIMULATED 4v4 TOURNAMENT ARENA -->
+        <div id="sim-stage-wrap" class="sim-stage-wrap">
+          <div class="sim-toolbar">
+            <div class="sim-team-picks">
+              <select id="sim-sel-blue" class="sim-select" aria-label="Blue Team"></select>
+              <button id="sim-btn-swap" class="sim-btn" type="button" title="Swap Teams">⇄</button>
+              <select id="sim-sel-red" class="sim-select red" aria-label="Red Team"></select>
+            </div>
+            <div class="sim-controls">
+              <button id="sim-btn-play" class="sim-btn primary" type="button">⏸ Pause</button>
+              <button id="sim-btn-rematch" class="sim-btn" type="button">↻ Rematch</button>
+              <button class="sim-btn sim-spd active" data-simspd="1" type="button">1×</button>
+              <button class="sim-btn sim-spd" data-simspd="2" type="button">2×</button>
+              <button class="sim-btn sim-spd" data-simspd="4" type="button">4×</button>
+              <span id="sim-clock" class="sim-clock-badge">R1 · 0.0s</span>
+            </div>
+          </div>
+          <div class="sim-wp-bar">
+            <div class="sim-wp-labels">
+              <span id="sim-wp-blue" class="b">CLOUD9 · 50% WIN</span>
+              <span id="sim-score" class="m">C9 0 : 0 T1</span>
+              <span id="sim-wp-red" class="r">T1 ESPORTS · 50% WIN</span>
+            </div>
+            <div class="sim-wp-track">
+              <div id="sim-wp-bar-blue" class="sim-wp-b" style="width:50%"></div>
+              <div id="sim-wp-bar-red" class="sim-wp-r" style="width:50%"></div>
+            </div>
+          </div>
+          <canvas id="sim-canvas" width="1120" height="560"></canvas>
+          <div id="sim-kill-feed" class="sim-kf-bar">
+            <div class="sim-kf-item"><span>0.0s</span>⚡ 4v4 Mecha Squads deployed — Live Simulated Arena active!</div>
+          </div>
+        </div>
+
+        <!-- PLAYABLE 45s REFLEX WRAPPER -->
+        <div id="play-stage-wrap" hidden>
+        <canvas id="game-canvas" width="1120" height="680"></canvas>
+
+        <!-- START / TITLE OVERLAY -->
+        <div id="overlay-start" class="stage-overlay">
+          <div class="overlay-glass">
+            <div class="event-chip">CLOUD9 × JETBRAINS · SKY'S THE LIMIT 2026</div>
+            <h1>SKY PULSE ARENA</h1>
+            <p class="overlay-lead">
+              Pilot the <strong>Cyber-Valkyrie Mecha</strong> through a 45-second sky gauntlet. Capture glowing <strong>Sky Orbs</strong>, trigger <strong>Blue Overcharge Slow-Mo</strong>, blast <strong>Crimson Surge Drones</strong>, and claim #1 on the Cloud9 Booth Leaderboard.
+            </p>
+            <div class="how-grid">
+              <div class="how-item">
+                <span class="how-dot sky"></span>
+                <div><strong>Sky Orbs (+100)</strong><span>Chain fast captures for up to x8 combo</span></div>
+              </div>
+              <div class="how-item">
+                <span class="how-dot gold"></span>
+                <div><strong>Clutch Stars (+350)</strong><span>High-speed bonus targets in final 15s</span></div>
+              </div>
+              <div class="how-item">
+                <span class="how-dot cyan"></span>
+                <div><strong>Overcharge Ring</strong><span>4s Slow-Mo + Magnet Pull + Shield</span></div>
+              </div>
+              <div class="how-item">
+                <span class="how-dot red"></span>
+                <div><strong>Crimson Surge</strong><span>Dodge or blast with twin plasma cannons</span></div>
+              </div>
+            </div>
+            <div class="start-controls">
+              <input id="player-tag" type="text" maxlength="14" placeholder="Enter Gamertag (e.g. C9_CHRIS)" value="C9_CHRIS" />
+              <button id="btn-play" class="btn-primary" type="button" data-i18n="playBtn">PLAY 45s MATCH →</button>
+            </div>
+            <div class="control-hint">Controls: Move mouse or touch-drag anywhere in the arena · Keyboard WASD / Arrow Keys supported · Spacebar triggers Dash Pulse</div>
+          </div>
+        </div>
+
+        <!-- RESULTS OVERLAY -->
+        <div id="overlay-result" class="stage-overlay" hidden>
+          <div class="overlay-glass result-glass">
+            <div class="rank-badge" id="res-rank-badge">CHALLENGER TIER</div>
+            <h2 id="res-title">MATCH COMPLETE</h2>
+            <div class="res-score-big" id="res-score">0</div>
+            <div class="res-stats-row">
+              <div class="res-stat"><span class="k">MAX COMBO</span><span class="v" id="res-combo">x1</span></div>
+              <div class="res-stat"><span class="k">ORBS CAPTURED</span><span class="v" id="res-orbs">0</span></div>
+              <div class="res-stat"><span class="k">DODGE RATING</span><span class="v" id="res-dodge">100%</span></div>
+              <div class="res-stat"><span class="k">BOOTH RANK</span><span class="v" id="res-rank">#1</span></div>
+            </div>
+            <div class="result-actions">
+              <button id="btn-replay" class="btn-primary" type="button">PLAY AGAIN ↻</button>
+              <button id="btn-share-card" class="btn-secondary" type="button">⬇ Download Fan Score Card (PNG)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- BOTTOM LIVE BAR -->
+        <div class="stage-bottom-bar">
+          <div class="overcharge-wrap">
+            <span class="oc-label">OVERCHARGE PULSE</span>
+            <div class="oc-track"><div id="oc-fill" class="oc-fill"></div></div>
+          </div>
+          <div class="speed-pills" title="Combat Speed Multiplier">
+            <button class="spd-pill active" data-gamespd="1" type="button">1×</button>
+            <button class="spd-pill" data-gamespd="1.5" type="button">1.5×</button>
+            <button class="spd-pill" data-gamespd="2" type="button">2×</button>
+          </div>
+          <button id="btn-mobile-dash" class="btn-dash" type="button">⚡ SKY DASH</button>
+        </div>
+        </div>
+      </section>
+
+      <!-- RIGHT SIDEBAR: LIVE BOOTH LEADERBOARD & TELEMETRY -->
+      <aside class="side-panel">
+        <div class="panel-card">
+          <div class="panel-head">
+            <h2 data-i18n="teleTitle">Live Combat Telemetry</h2>
+            <span class="live-pill">● AUTO-BLASTER</span>
+          </div>
+          <div class="combat-stats-mini">
+            <div class="cs-box"><span>OFFENSE</span><strong class="atk" id="stat-atk">92</strong></div>
+            <div class="cs-box"><span>DEFENSE</span><strong class="def" id="stat-def">100%</strong></div>
+            <div class="cs-box"><span>WIN PROB</span><strong id="stat-win">64%</strong></div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-head">
+            <h2 data-i18n="lbTitle">Live Booth Leaderboard</h2>
+            <span class="live-pill">● BOOTH LIVE</span>
+          </div>
+          <p class="panel-sub" data-i18n="lbSub">Top scores at today's Cloud9 Fan Arena (persisted locally for kiosk mode)</p>
+          <ol id="leaderboard-list" class="lb-list"></ol>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-head">
+            <h2 data-i18n="phaseTitle">Match Phases</h2>
+            <span class="tag-pill">45 SEC</span>
+          </div>
+          <div class="phase-steps">
+            <div class="phase-row" id="phase-1"><span>0–15s</span><strong>Sky Warmup</strong><em>Build combo &amp; rhythm</em></div>
+            <div class="phase-row" id="phase-2"><span>15–30s</span><strong>Overdrive</strong><em>Faster surge drones + Overcharge rings</em></div>
+            <div class="phase-row" id="phase-3"><span>30–45s</span><strong>Sky's The Limit</strong><em>2× Gold Clutch Stars &amp; hyper speed</em></div>
+          </div>
+        </div>
+
+        <div class="panel-card compact-note">
+          <strong>100% Original IP &amp; Zero-Backend Kiosk</strong>
+          <p>Runs at 60fps on iPhone Safari, Android Chrome, and booth touchscreens via static GitHub Pages. Built with JetBrains WebStorm + HTML5 Canvas + Web Audio API.</p>
+        </div>
+      </aside>
+    </main>
+
+    <!-- PRO ESPORTS FOOTER -->
+    <footer class="pro-footer">
+      <div data-i18n="footerCopy">SKY PULSE · Cloud9 Event Arena · Built with JetBrains WebStorm + HTML5 Canvas</div>
+      <div class="pf-links">
+        <button id="footer-jb-btn" type="button">⚡ JetBrains AI Workflow</button>
+        <a href="https://chrisakiet-boop.github.io/c9-stratos-fearless-draft/" target="_blank" rel="noopener">⚔ Cloud9 StratOS Draft</a>
+        <span>● All Systems Operational</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- BOOTH QR KIOSK MODAL -->
+  <dialog id="qr-modal" class="glass-modal">
+    <div class="modal-head">
+      <h3>Cloud9 Event Booth QR Kiosk</h3>
+      <button id="qr-close" type="button" class="close-x">✕</button>
+    </div>
+    <p class="modal-sub">Display this screen at the Cloud9 event booth so fans can scan and play instantly on their phones with zero app download.</p>
+    <div id="qr-svg-box" class="qr-box"></div>
+    <div class="qr-url" id="qr-url-text"></div>
+  </dialog>
+
+  <!-- PRO AUTH MODAL -->
+  <div id="auth-modal" class="pro-modal-backdrop" hidden>
+    <div class="pro-modal" role="dialog" aria-modal="true">
+      <div class="pm-head">
+        <h3 data-i18n="authTitle">Cloud9 Arena Fan &amp; Pro ID</h3>
+        <button id="pm-close" class="pm-close" type="button">✕</button>
+      </div>
+      <div class="pm-tabs">
+        <button class="pm-tab active" type="button" data-i18n="tabSignIn">Sign In</button>
+        <button class="pm-tab" type="button" data-i18n="tabSignUp">Create Account</button>
+      </div>
+      <div class="sso-grid">
+        <button class="sso-btn" data-sso="Riot ID" type="button">🎮 Riot ID</button>
+        <button class="sso-btn" data-sso="JetBrains" type="button">⚡ JetBrains</button>
+        <button class="sso-btn" data-sso="Google" type="button">🌐 Google</button>
+      </div>
+      <div class="pm-divider">or enter your gamertag directly</div>
+      <form id="pm-form" class="pm-form">
+        <div class="pm-field">
+          <label for="auth-name">Gamertag (Synced to Leaderboard)</label>
+          <input id="auth-name" type="text" maxlength="14" value="C9_CHRIS" required />
+        </div>
+        <div class="pm-field">
+          <label for="auth-role">Player Division</label>
+          <select id="auth-role">
+            <option value="Challenger Pilot">Challenger Pilot</option>
+            <option value="Cloud9 Fan">Cloud9 Fan</option>
+            <option value="Booth VIP">Booth VIP</option>
+          </select>
+        </div>
+        <button class="pm-submit" type="submit" data-i18n="submitSignIn">Sync Gamertag &amp; Enter →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- PLAYER PROFILE DRAWER -->
+  <div id="profile-drawer-backdrop" class="drawer-backdrop" hidden>
+    <aside class="profile-drawer">
+      <div class="pm-head">
+        <h3>Player Profile &amp; Arena Pass</h3>
+        <button id="pd-close" class="pm-close" type="button">✕</button>
+      </div>
+      <div class="pd-card">
+        <div id="pd-avatar" class="pd-avatar-lg">C9</div>
+        <div class="pd-meta">
+          <h4 id="pd-name">C9_CHRIS</h4>
+          <p id="pd-role">Challenger Pilot · Riot ID · ARENA PASS</p>
+        </div>
+      </div>
+      <div class="pd-stats">
+        <div class="pd-stat"><span>RANK</span><strong>#1</strong></div>
+        <div class="pd-stat"><span>MECHA</span><strong>VALKYRIE</strong></div>
+        <div class="pd-stat"><span>REGION</span><strong>GLOBAL</strong></div>
+      </div>
+      <div class="pd-section-title">Unlocked Event Perks</div>
+      <div class="saved-list">
+        <div class="saved-item">
+          <div><strong>Auto-Blaster Mk.II</strong><span>Active in 45s Gauntlet (+120 KO bonus)</span></div>
+          <span>✓</span>
+        </div>
+        <div class="saved-item">
+          <div><strong>Hyper Speed Mode (2×)</strong><span>Unlocked for Cloud9 × JetBrains Booth</span></div>
+          <span>✓</span>
+        </div>
+      </div>
+      <button id="pd-logout" class="pd-logout" type="button">Sign Out</button>
+    </aside>
+  </div>
+
+  <div id="pro-toast" class="pro-toast" hidden></div>
+
+  <script type="module" src="game.js?v=53"></script>
+  <script type="module" src="platform.js?v=53"></script>
+</body>
+</html>
