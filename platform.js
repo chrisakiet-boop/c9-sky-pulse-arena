@@ -15,7 +15,7 @@ const I18N = {
     signInBtn: "Sign In",
     heroEyebrow: "OFFICIAL CLOUD9 LIVE EVENT MINI-GAME · 2026",
     heroTitle: "SKY PULSE · <span>CYBER-VALKYRIE</span> ARENA",
-    heroDesc: "Pilot the Cloud9 Cyber-Valkyrie Mecha with auto-firing twin plasma blasters. Chain Sky Orbs, activate Slow-Mo Overcharge, toggle 1×/1.5×/2× combat speed, and top the global booth leaderboard.",
+    heroDesc: "Pilot the Cloud9 Cyber-Valkyrie Mecha with auto-firing twin plasma blasters. Chain Sky Orbs, activate Slow-Mo Overcharge, toggle 1×/1.5×/2× combat speed, and top the local booth leaderboard (saved in your browser).",
     heroCtaPlay: "▶ Jump Into 45s Match",
     heroCtaQr: "📱 Open Booth QR",
     heroCtaProfile: "👤 Player Profile",

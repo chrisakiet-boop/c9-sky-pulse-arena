@@ -2,12 +2,12 @@
 import { drawArenaBackdrop, drawArmoredMecha } from "./mecha-renderer.js?v=53";
 
 const TEAMS = [
-  { id: "C9",  name: "CLOUD9",      color: "#00c8ff", atk: 92, def: 86, spd: 94 },
-  { id: "T1",  name: "T1 ESPORTS",  color: "#ff3358", atk: 94, def: 88, spd: 90 },
-  { id: "GEN", name: "GEN.G",       color: "#f5b942", atk: 90, def: 93, spd: 86 },
-  { id: "G2",  name: "G2 ESPORTS",  color: "#a855f7", atk: 91, def: 82, spd: 95 },
-  { id: "FNC", name: "FNATIC",      color: "#ff7a18", atk: 87, def: 85, spd: 89 },
-  { id: "TL",  name: "TEAM LIQUID", color: "#3b82f6", atk: 86, def: 90, spd: 84 },
+  { id: "C9",  name: "CLOUD9",       color: "#00c8ff", atk: 92, def: 86, spd: 94 },
+  { id: "VTX", name: "VORTEX SQUAD", color: "#ff3358", atk: 94, def: 88, spd: 90 },
+  { id: "SOL", name: "SOLARIS PRIME",color: "#f5b942", atk: 90, def: 93, spd: 86 },
+  { id: "NOV", name: "NOVA PULSE",   color: "#a855f7", atk: 91, def: 82, spd: 95 },
+  { id: "APX", name: "APEX DRIFT",   color: "#ff7a18", atk: 87, def: 85, spd: 89 },
+  { id: "ORI", name: "ORION CORE",   color: "#3b82f6", atk: 86, def: 90, spd: 84 },
 ];
 
 const SQUAD_ROLES = [
