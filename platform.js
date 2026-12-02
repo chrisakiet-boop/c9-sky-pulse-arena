@@ -346,16 +346,22 @@ function initPlatform() {
       killFeed: document.getElementById("sim-kill-feed"),
     });
 
-    const switchMode = (mode) => {
+    const switchMode = (mode, pushHash = true) => {
+      if (!["sim", "play", "train"].includes(mode)) mode = "sim";
       simWrap.hidden = mode !== "sim";
       playWrap.hidden = mode !== "play";
       if (trainWrap) trainWrap.hidden = mode !== "train";
       tabSim?.classList.toggle("active", mode === "sim");
       tabPlay?.classList.toggle("active", mode === "play");
       tabTrain?.classList.toggle("active", mode === "train");
+      if (pushHash && location.hash !== `#${mode}`) history.replaceState(null, "", `#${mode}`);
       if (mode === "sim") sim.start();
       else sim.stop();
     };
+    window.addEventListener("hashchange", () => {
+      const h = location.hash.replace(/^#/, "");
+      if (["sim", "play", "train"].includes(h)) switchMode(h, false);
+    });
 
     tabSim?.addEventListener("click", () => switchMode("sim"));
     tabPlay?.addEventListener("click", () => switchMode("play"));
@@ -598,8 +604,9 @@ function initPlatform() {
       });
     });
 
-    // Boot live 4v4 simulated arena immediately on load!
-    switchMode("sim");
+    // Boot live 4v4 simulated arena (or deep-linked #play / #train tab!)
+    const initMode = location.hash.replace(/^#/, "");
+    switchMode(["sim", "play", "train"].includes(initMode) ? initMode : "sim", false);
   }
 }
 

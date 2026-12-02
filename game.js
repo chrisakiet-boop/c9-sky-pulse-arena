@@ -9,11 +9,11 @@ const MATCH_DURATION = 45.0;
 const LB_KEY = "c9_sky_pulse_leaderboard_v1";
 
 const DEFAULT_LB = [
-  { tag: "C9_BLABER", score: 6850, tier: "CHALLENGER" },
-  { tag: "C9_OXY", score: 6120, tier: "CHALLENGER" },
-  { tag: "SKY_VANGUARD", score: 5240, tier: "GRANDMASTER" },
-  { tag: "JETBRAINS_DEV", score: 4480, tier: "DIAMOND" },
-  { tag: "VN_PULSE", score: 3890, tier: "DIAMOND" },
+  { tag: "VALKYRIE_01", score: 6850, tier: "CHALLENGER" },
+  { tag: "SKY_ACE_99", score: 6120, tier: "CHALLENGER" },
+  { tag: "NEON_PILOT", score: 5240, tier: "GRANDMASTER" },
+  { tag: "KINETIC_DEV", score: 4480, tier: "DIAMOND" },
+  { tag: "PULSE_BOT", score: 3890, tier: "DIAMOND" },
 ];
 
 const audio = new ArcadeAudio();
